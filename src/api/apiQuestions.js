@@ -14,9 +14,10 @@ export const getQuestions = async (page = 1, limit = 10, filters = {}) => {
         indexes: null
       }
     });
+
     return response.data;
   } catch (error) {
-    console.log("Ошибка получения вопросов:", error);
-    return { data: [], total: 0 };
+    console.error("Ошибка получения вопросов:", error);
+    throw error;
   }
 };
